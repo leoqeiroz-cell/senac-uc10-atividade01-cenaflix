@@ -1,0 +1,34 @@
+CENAFLIX - DEMONSTRAÇÃO DA ATIVIDADE 1
+
+1. Compare material_original/Atividade 01 - Wireframe.pdf com a tela.
+   Observe o cabeçalho, os três campos editáveis e os botões Cadastrar e Limpar.
+
+2. Explique a identificação: o script original usa AUTO_INCREMENT. Por isso,
+   o INSERT não envia o ID. A aplicação usa RETURN_GENERATED_KEYS para ler o
+   número gerado e o apresenta no campo de leitura do rodapé.
+
+3. Cadastre um filme e confira o aviso de sucesso. Uma data inexistente ou um
+   campo obrigatório vazio produz uma orientação de correção.
+
+4. No Workbench, execute banco/03_consulta_evidencia.sql. A coluna de data se
+   chama datalancamento, sem sublinhado, conforme o script do material complementar.
+
+5. Abra o menu Ferramentas. Demonstre a pesquisa por nome e categoria e a
+   exportação CSV dos resultados, sem modificar o cadastro principal.
+
+ORGANIZAÇÃO DO CÓDIGO
+Filme: representa os dados e valida os limites de nome, categoria e data.
+Conexao: lê db.properties e abre a conexão JDBC.
+FilmeDAO: executa INSERT e SELECT com PreparedStatement e recupera a chave gerada.
+CadastroFilmeForm: recebe o preenchimento e informa o resultado da gravação.
+CatalogoDialog: apresenta os registros em tabela somente de leitura.
+ExportadorCsv: prepara e grava os resultados em CSV.
+SwingWorker: realiza operações de banco fora da thread de eventos da interface.
+try-with-resources: fecha conexão, comandos e resultados automaticamente.
+
+TESTES E EVIDÊNCIAS
+42 casos distintos foram aprovados em cada JDK (17 e 21), incluindo serialização.
+A integração automatizada usou bases separadas com a estrutura original.
+O registro ID 1 mostrado no Workbench foi inserido pela interface. A revisão
+também cadastrou o ID 2 com o JAR executado no Java 21. Os IDs foram gerados
+automaticamente pelo MySQL.
